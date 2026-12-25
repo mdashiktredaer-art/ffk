@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Fire King</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Free Fire King-এর বাংলা টুর্নামেন্ট ওয়েবসাইটের ডিজাইন প্রিভিউ। নমুনা ম্যাচ তালিকা, যোগ দেওয়ার ধাপ ও নিয়ম দেখা যায়।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Russo+One&display=swap">
+<style>
+/* layout: animated name, match tickets, steps, rules; one column on phones */
+:root{color-scheme:dark;--bg:#10151f;--card:#1a2231;--fg:#eef2f8;--mute:#9aa7bb;--gold:#ffc233;--blue:#4cc3ff;--line:#2b364a}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 'Hind Siliguri',sans-serif}
+.wrap{max-width:720px;margin:auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:400 clamp(2.2rem,11vw,4rem)/1.05 'Russo One',sans-serif;margin:0 0 8px;background:linear-gradient(100deg,var(--gold) 35%,#fff 50%,var(--gold) 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){h1{animation:none}}
+h2{font-size:1.3rem;margin:32px 0 12px}
+p{margin:0}.mute{color:var(--mute)}
+.note{border:1px dashed var(--gold);padding:8px 12px;margin-bottom:20px;font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{font:600 1rem 'Hind Siliguri',sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 16px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],.join{background:var(--gold);color:#10151f;border-color:var(--gold)}
+button:focus-visible{outline:3px solid var(--blue)}
+.match{background:var(--card);border-left:4px solid var(--blue);padding:14px;margin-bottom:12px}
+.match h3{margin:0;font-size:1.1rem}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+dt{color:var(--mute);font-size:.8rem}dd{margin:0;font-weight:600}
+.join{width:100%}
+.msg{margin-top:8px;color:var(--blue)}
+ol,ul{padding-left:22px;margin:0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-size:.85rem}
+input{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+select{width:100%;margin-bottom:8px;padding:10px;font:inherit;background:var(--card);color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="note">পরীক্ষামূলক সংস্করণ: শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।</div>
+<h1>FREE FIRE KING</h1>
+<p class="mute">টুর্নামেন্টে নাম লেখান, স্কোয়াড নিয়ে নামুন, পুরস্কার জিতুন।</p>
+
+<h2>আমার অ্যাকাউন্ট</h2>
+<form id="auth">
+<input id="email" type="email" placeholder="ইমেইল" autocomplete="email" required>
+<input id="pass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" autocomplete="current-password" minlength="6" required>
+<input id="ffuid" inputmode="numeric" pattern="[0-9]{6,15}" placeholder="Free Fire UID (শুধু সাইন আপের সময়)">
+<label><input type="checkbox" id="adult" style="display:inline;width:auto"> আমার বয়স ১৮+ (সাইন আপের সময়)</label>
+<div class="row"><button class="join" style="width:auto" value="login">লগইন</button><button value="signup">সাইন আপ</button></div>
+</form>
+<div id="me" hidden><p id="who"></p><h2>ওয়ালেট: ৳<span id="bal">0</span></h2>
+<p id="nums" class="mute"></p>
+<form id="dep"><select id="dm"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select>
+<input id="da" type="number" min="10" max="25000" step="1" placeholder="কত টাকা পাঠিয়েছেন" required>
+<input id="dt" pattern="[A-Za-z0-9]{6,20}" placeholder="Transaction ID" required>
+<button class="join">ডিপোজিট রিকোয়েস্ট পাঠান</button></form>
+<h2>টাকা উত্তোলন</h2>
+<form id="wd"><select id="wm"><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option></select>
+<input id="wn" inputmode="numeric" pattern="01[0-9]{9}" placeholder="আপনার নম্বর (01XXXXXXXXX)" required>
+<input id="wa" type="number" min="50" step="1" placeholder="কত টাকা (কমপক্ষে ৫০)" required>
+<button>উত্তোলন রিকোয়েস্ট</button></form>
+<h2>আমার লেনদেন</h2><p id="hd" class="mute"></p><p id="hw" class="mute"></p>
+<button id="out">লগআউট</button></div>
+<p class="msg" id="status" aria-live="polite"></p>
+
+<h2>আসন্ন ম্যাচ</h2>
+<div class="tabs" id="tabs">
+<button aria-pressed="true" data-f="all">সব</button>
+<button aria-pressed="false" data-f="solo">সলো</button>
+<button aria-pressed="false" data-f="duo">ডুও</button>
+<button aria-pressed="false" data-f="squad">স্কোয়াড</button>
+</div>
+<div id="list"></div>
+
+<h2>কীভাবে যোগ দেবেন</h2>
+<ol><li>অ্যাকাউন্ট খুলুন ও Free Fire UID দিন।</li><li>ম্যাচ বেছে নিয়ে জায়গা নিশ্চিত করুন।</li><li>ম্যাচের আগে Room ID ও পাসওয়ার্ড নিন।</li></ol>
+
+<h2>নিয়ম</h2>
+<ul><li>হ্যাক বা মড ব্যবহার করলে বাতিল।</li><li>নিজের দেওয়া UID দিয়েই খেলতে হবে।</li><li>ম্যাচ শুরুর আগে রুমে ঢুকুন।</li></ul>
+
+<footer class="mute">Free Fire King একটি স্বাধীন প্ল্যাটফর্ম; Garena-র সাথে সম্পর্কিত নয়।</footer>
+</div>
+<script>
+let M=[];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const list=document.getElementById('list');
+let F='all';
+function show(f){F=f;const r=M.filter(m=>f==='all'||m.t===f);list.innerHTML=r.length?r.map(m=>`<div class="match"><h3>${esc(m.n)}</h3><p class="mute">${esc(m.time)}</p><dl><div><dt>এন্ট্রি</dt><dd>৳${esc(m.fee)}</dd></div><div><dt>পুরস্কার</dt><dd>৳${esc(m.prize)}</dd></div><div><dt>ধরন</dt><dd>${{solo:'সলো',duo:'ডুও',squad:'স্কোয়াড'}[m.t]||''}</dd></div></dl><button class="join" data-id="${esc(m.id)}">যোগ দিন</button><p class="msg" aria-live="polite"></p></div>`).join(''):'<p class="mute">এখন কোনো ম্যাচ নেই।</p>'}
+window.setMatches=x=>{M=x;show(F)};
+list.onclick=e=>{const b=e.target.closest('.join');if(b&&window.joinMatch)window.joinMatch(b.dataset.id,b.nextElementSibling)};
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed',x===b));show(b.dataset.f)};
+show('all');
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import{getFirestore,doc,setDoc,getDoc,serverTimestamp,collection,onSnapshot,query,where,writeBatch,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyDvDMVmIwRqJ81VVTtaG8JQbRjhx2dKBMw",authDomain:"free-fire-king-79c7a.firebaseapp.com",projectId:"free-fire-king-79c7a",storageBucket:"free-fire-king-79c7a.firebasestorage.app",messagingSenderId:"630542509571",appId:"1:630542509571:web:1d0f1660d10fcd46985036"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),say=t=>$('status').textContent=t;
+let busy=false;
+async function showUser(u){
+ $('auth').hidden=!!u;$('me').hidden=!u;
+ if(!u)return;
+ $('who').textContent=u.email;
+ try{const d=await getDoc(doc(db,'users',u.uid));if(d.exists())$('who').textContent=u.email+' · UID '+d.data().ffUid}catch(e){say('প্রোফাইল পড়া যায়নি: '+e.code)}
+}
+const ST={pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল',paid:'পাঠানো হয়েছে'};
+let subs=[];
+function watch(u){
+ subs.forEach(x=>x());subs=[];$('bal').textContent='0';$('hd').textContent=$('hw').textContent='';
+ if(!u)return;
+ const fail=e=>say('লোড হয়নি: '+e.code);
+ subs.push(onSnapshot(doc(db,'wallets',u.uid),d=>$('bal').textContent=d.exists()?d.data().balance:0,fail));
+ for(const[c,id,label]of[['deposits','hd','ডিপোজিট'],['withdraws','hw','উত্তোলন']])
+  subs.push(onSnapshot(query(collection(db,c),where('uid','==',u.uid)),q=>$(id).textContent=label+': '+(q.docs.map(d=>'৳'+d.data().amount+' '+ST[d.data().status]).join(' | ')||'নেই'),fail));
+}
+onSnapshot(doc(db,'settings','pay'),d=>{const p=d.data()||{};$('nums').textContent=p.bkash||p.nagad?'Send Money করুন: বিকাশ '+(p.bkash||'নেই')+' · নগদ '+(p.nagad||'নেই')+'। তারপর নিচে Transaction ID দিন।':'পেমেন্ট নম্বর এখনো দেওয়া হয়নি। টাকা পাঠাবেন না।'});
+$('dep').onsubmit=async e=>{
+ e.preventDefault();const u=auth.currentUser,m=$('dm').value,t=$('dt').value.trim().toUpperCase();
+ try{await setDoc(doc(db,'deposits',m+'_'+t),{uid:u.uid,method:m,trx:t,amount:Number($('da').value),status:'pending',createdAt:serverTimestamp()});e.target.reset();say('রিকোয়েস্ট জমা হয়েছে।')}
+ catch(err){say(err.code==='permission-denied'?'হয়নি। এই Transaction ID আগে জমা হয়ে থাকতে পারে।':'হয়নি: '+err.code)}
+};
+$('wd').onsubmit=async e=>{
+ e.preventDefault();const u=auth.currentUser,amount=Number($('wa').value),w=doc(db,'wallets',u.uid),r=doc(collection(db,'withdraws'));
+ try{await runTransaction(db,async tx=>{
+  const b=(await tx.get(w)).data()?.balance||0;if(b<amount)throw{code:'ব্যালেন্স কম'};
+  tx.update(w,{balance:b-amount,lastW:r.id});
+  tx.set(r,{uid:u.uid,method:$('wm').value,number:$('wn').value,amount,status:'pending',createdAt:serverTimestamp()});
+ });e.target.reset();say('উত্তোলন রিকোয়েস্ট জমা হয়েছে।')}catch(err){say('হয়নি: '+err.code)}
+};
+onAuthStateChanged(auth,u=>{watch(u);if(!busy)showUser(u)});
+$('auth').onsubmit=async e=>{
+ e.preventDefault();
+ const signup=e.submitter&&e.submitter.value==='signup',email=$('email').value,pass=$('pass').value,ff=$('ffuid').value.trim();
+ if(signup&&!ff)return say('সাইন আপের জন্য Free Fire UID দিন।');
+ if(signup&&!$('adult').checked)return say('১৮+ না হলে অ্যাকাউন্ট খোলা যাবে না।');
+ busy=true;say('অপেক্ষা করুন…');
+ try{
+  if(signup){
+   const c=await createUserWithEmailAndPassword(auth,email,pass);
+   await setDoc(doc(db,'users',c.user.uid),{email,ffUid:ff,createdAt:serverTimestamp()});
+  }else await signInWithEmailAndPassword(auth,email,pass);
+  say('সফল হয়েছে।');
+ }catch(err){say('হয়নি: '+err.code)}
+ busy=false;showUser(auth.currentUser);
+};
+onSnapshot(collection(db,'matches'),q=>setMatches(q.docs.map(d=>({id:d.id,...d.data()}))),e=>say('ম্যাচ লোড হয়নি: '+e.code));
+window.joinMatch=async(id,out)=>{
+ const u=auth.currentUser;if(!u)return out.textContent='আগে লগইন করুন।';
+ const ref=doc(db,'matches',id,'players',u.uid);
+ try{
+  if(!(await getDoc(ref)).exists()){
+   const p=await getDoc(doc(db,'users',u.uid));
+   if(!p.exists())return out.textContent='প্রোফাইল নেই। এডমিনকে জানান।';
+   const w=doc(db,'wallets',u.uid);
+   await runTransaction(db,async tx=>{
+    const fee=(await tx.get(doc(db,'matches',id))).data().fee;
+    if(fee>0){const bal=(await tx.get(w)).data()?.balance||0;if(bal<fee)throw{code:'ব্যালেন্স কম, আগে ডিপোজিট করুন'};tx.update(w,{balance:bal-fee,lastMatch:id})}
+    tx.set(ref,{ffUid:p.data().ffUid,fee,joinedAt:serverTimestamp()});
+   });
+  }
+  const r=await getDoc(doc(db,'rooms',id));
+  out.textContent=r.exists()?'নাম নেওয়া হয়েছে। Room ID: '+r.data().roomId+' · পাসওয়ার্ড: '+r.data().roomPass:'নাম নেওয়া হয়েছে। Room ID পরে দেখতে আবার চাপুন।';
+ }catch(e){out.textContent='হয়নি: '+e.code}
+};
+$('out').onclick=()=>{say('');signOut(auth)};
+</script>
+</body>
+</html>
